@@ -4,6 +4,7 @@ import {
   sortAndLowercaseTransfers,
 } from '../allowlist/state-types/transfer';
 import * as fs from 'fs';
+import { join } from 'path';
 import { Logger, LoggerFactory } from '../logging/logging-emitter';
 import { Time } from '../time';
 import { TokenOwnership } from '../allowlist/state-types/token-ownership';
@@ -34,7 +35,7 @@ export class JsonFilesTransfersStorage implements TransfersStorage {
   }): Promise<number> {
     const now = Time.now();
     const transfers: Transfer[] = JSON.parse(
-      fs.readFileSync(`${this.conf.rootFolder}${contract}.json`, 'utf8'),
+      fs.readFileSync(join(this.conf.rootFolder, `${contract}.json`), 'utf8'),
     );
     const latestTransfer = sortAndLowercaseTransfers(transfers)
       .filter((t) => !transferType || t.transferType === transferType)
@@ -50,7 +51,7 @@ export class JsonFilesTransfersStorage implements TransfersStorage {
   ): Promise<Transfer[]> {
     const now = Time.now();
     const transfers: Transfer[] = JSON.parse(
-      fs.readFileSync(`${this.conf.rootFolder}${contract}.json`, 'utf8'),
+      fs.readFileSync(join(this.conf.rootFolder, `${contract}.json`), 'utf8'),
     ).filter(
       (t: Transfer) =>
         t.blockNumber <= blockNo &&
@@ -68,19 +69,19 @@ export class JsonFilesTransfersStorage implements TransfersStorage {
     const now = Time.now();
     try {
       const savedTransfers: Transfer[] = JSON.parse(
-        fs.readFileSync(`${this.conf.rootFolder}${contract}.json`, 'utf8'),
+        fs.readFileSync(join(this.conf.rootFolder, `${contract}.json`), 'utf8'),
       );
       const allTransfers = sortAndLowercaseTransfers([
         ...savedTransfers,
         ...transfers,
       ]);
       fs.writeFileSync(
-        `${this.conf.rootFolder}${contract}.json`,
+        join(this.conf.rootFolder, `${contract}.json`),
         JSON.stringify(allTransfers),
       );
     } catch (e) {
       fs.writeFileSync(
-        `${this.conf.rootFolder}${contract}.json`,
+        join(this.conf.rootFolder, `${contract}.json`),
         JSON.stringify(transfers),
       );
     }

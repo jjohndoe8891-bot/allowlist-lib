@@ -55,11 +55,8 @@ export class Logger {
   }
 
   private log(method: (string) => void, message: string, params?: any) {
-    if (params) {
-      method(`${this.name}: ${message} ${JSON.stringify(params)}`);
-    } else {
-      method(`${this.name}: ${message}`);
-    }
+    const suffix = params ? ` ${JSON.stringify(params)}` : '';
+    method.call(this.listener, `${this.name}: ${message}${suffix}`);
   }
 }
 

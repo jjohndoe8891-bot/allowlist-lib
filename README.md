@@ -403,12 +403,11 @@ The `CREATE_TOKEN_POOL` operation offers a structured approach to curate a dedic
     - Must be a valid number.
     - Defines the range of the blockchain data to be considered.
 
-- **consolidateWallets (Boolean)**
+- **consolidateBlockNo (Number or null)**
 
-  - **Description**: Determines whether to consolidate tokens from different wallets into a unified view.
+  - **Description**: Block at which to consolidate wallet holdings.
   - **Requirements**:
-    - Must be `true` or `false`.
-    - Streamlines the token pool by merging fragmented holdings.
+    - Required. Use a positive integer to consolidate, or `null` or `0` to skip consolidation.
 
 - **tokenIds (String, Optional)**
   - **Description**: Specific token IDs to be considered for the pool.
