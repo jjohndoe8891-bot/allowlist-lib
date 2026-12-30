@@ -16,6 +16,13 @@ The script will automatically add the new operation to the `enum AllowlistOperat
 
 The script will also add the new operation to the `class AllowlistCreator`.
 
+Register the new code manually in three exhaustive maps before building:
+
+- In `src/allowlist/operation-removers/operation-remover.ts`, add a `MODIFIERS` entry that handles removal of the entities your operation references.
+- In `src/utils/allowlist-operation-code.utils.ts`, set the operation type in `ALLOWLIST_OPERATION_CODE_TO_TYPE` and add a title and description in `ALLOWLIST_CODE_DESCRIPTIONS`.
+
+Run `npm run build` to check for missing registrations.
+
 After running the `yarn new-operation` command, you can start implementing your new operation by modifying the generated files. 
 <br>
 Make sure to write appropriate test cases in the test file to ensure the correct functioning of your operation.
