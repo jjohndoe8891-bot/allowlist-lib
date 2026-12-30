@@ -23,7 +23,7 @@ const files = {
 };
 
 describe.each(Object.keys(files))('%s', (name) => {
-  const lines = files[name].split('\n');
+  const lines = files[name].split(/\r?\n/);
   it('documents CREATE_ALLOWLIST', () => {
     expect(lines).toContain('###### CREATE_ALLOWLIST');
   });
